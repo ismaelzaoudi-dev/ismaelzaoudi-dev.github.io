@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/portada.css';
+import { publicadas, fecha } from '../research';
+const piezas = (await publicadas()).slice(0, 4);
+---
+<Base titulo="Ismael Zaoudi" descripcion="Analista de accesos privilegiados (PAM). Research de ciberseguridad, laboratorios y herramientas.">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim"></div><div class="floor"></div>
+<header>
+ <a href="#inicio" aria-label="Ismael Zaoudi, inicio">IZ</a>
+ <nav aria-label="Secciones"><a href="#research">Research</a><a href="#experiencia">Experiencia</a><a href="#demo">Demo</a><a href="#formacion">Formación</a></nav>
+ <button id="level" type="button" title="Abrir la consola">visitante@vault:~$</button>
+</header>
+
+<main>
+<section id="inicio"><div class="in">
+ <h1>Ismael Zaoudi</h1>
+ <div class="sub"><p>Analista de accesos privilegiados (PAM). Protejo las cuentas que lo abren todo y publico aquí lo que investigo.</p>
+ <div class="row"><a class="btn" href="#que-hago">Abrir el vault</a><a class="btn alt" href="/research/">Ver research</a></div></div>
+</div></section>
+
+<section id="que-hago"><div class="in">
+ <h2>Las llaves maestras no se dejan puestas</h2>
+ <p>En cualquier empresa hay cuentas que lo abren todo: administradores de Windows, root en Linux, bases de datos. Mi trabajo es que estén guardadas, controladas y disponibles solo para quien las necesita.</p>
+ <dl>
+  <div><dt>Guardar</dt><dd>Alta y custodia de cuentas privilegiadas y claves SSH.</dd></div>
+  <div><dt>Mantener</dt><dd>Plataformas de acceso privilegiado al día, estables y bien configuradas.</dd></div>
+  <div><dt>Automatizar</dt><dd>Integraciones por API REST, flujos de trabajo y gestión de usuarios con Python y PowerShell.</dd></div>
+ </dl>
+</div></section>
+
+<section id="research"><div class="in">
+ <h2>Research</h2>
+ {piezas.length ? <Fragment>
+  <p>Investigaciones, laboratorios y herramientas.</p>
+  <ul class="piezas">{piezas.map(p => <li><a class="pieza" data-slug={p.id} href={`/research/${p.id}/`}><small>{fecha(p.data.fecha)}{p.data.borrador && ', borrador'}</small><strong>{p.data.titulo}</strong><span>{p.data.resumen}</span></a></li>)}</ul>
+  <div class="row"><a class="btn alt" href="/research/">Ver todo</a></div>
+ </Fragment> : <p>Todavía no hay nada publicado. La primera investigación está en camino.</p>}
+</div></section>
+
+<section id="experiencia"><div class="in">
+ <h2>Experiencia</h2>
+ <article class="job"><h3>Analista de ciberseguridad</h3><p>Sector financiero, de mayo de 2025 a hoy.</p>
+  <ul><li>Administración y mejora de la plataforma de accesos privilegiados.</li><li>Cambios para reforzar la seguridad y el cumplimiento normativo.</li><li>Resolución de incidencias de acceso.</li><li>Automatizaciones con API REST, Python y PowerShell: gestión de usuarios, cuentas y tareas repetitivas.</li></ul></article>
+ <article class="job"><h3>Consultor junior de PAM</h3><p>Consultoría de ciberseguridad, de febrero de 2024 a mayo de 2025.</p>
+  <ul><li>Alta y gestión de cuentas privilegiadas en Windows, Linux y bases de datos.</li><li>Gestión de claves SSH.</li><li>Pruebas y validación de accesos.</li></ul></article>
+</div></section>
+
+<section id="demo"><div class="in">
+ <h2>Pide la caja 42</h2>
+ <p>Así funciona un acceso temporal: se pide con un motivo, dura lo justo y se cierra solo. Pruébalo.</p>
+ <div class="plate" id="plate">
+  <label for="why">Motivo del acceso<select id="why"><option>Parchear un servidor</option><option>Revisar una base de datos</option><option>Atender una incidencia</option></select></label>
+  <div class="clock"><div id="num">42</div><div id="state" role="status">Caja cerrada. Nadie tiene acceso.</div></div>
+  <div class="bar"><span id="fill"></span></div>
+  <button class="btn" id="go" type="button">Pedir acceso por 42 segundos</button>
+  <ol id="log"><li><span></span>Aquí verás el registro de tu sesión.</li></ol>
+ </div>
+ <p class="note">Simulación con datos inventados. No se conecta a ningún sistema.</p>
+</div></section>
+
+<section id="formacion"><div class="in">
+ <h2>Certificaciones y formación</h2>
+ <div class="certs"><div><b>LPIC-1</b><small>Linux Administrator, Linux Professional Institute</small></div><div><b>LPIC-2</b><small>Linux Engineer, Linux Professional Institute</small></div></div>
+ <dl>
+  <div><dt>Grado Superior en ASIR</dt><dd>Administración de Sistemas Informáticos en Red. IES El Cañaveral.</dd></div>
+  <div><dt>Herramientas</dt><dd>CyberArk, Linux, API REST, Python y PowerShell.</dd></div>
+  <div><dt>Idiomas</dt><dd>Español nativo e inglés B2.</dd></div>
+ </dl>
+</div></section>
+
+<section id="fin"><div class="in">
+ <div class="row"><a class="btn" href="https://www.linkedin.com/in/ismaelzaoudi/" rel="me">LinkedIn</a><a class="btn alt" href="#inicio">Volver a la entrada</a></div>
+ <footer>Ismael Zaoudi. <a href="/rss.xml">RSS</a></footer>
+</div></section>
+</main>
+
+<dialog id="consola" aria-label="Consola">
+ <div id="salida" role="log"></div>
+ <form id="orden"><label for="entrada" id="prompt">visitante@vault:~$</label><input id="entrada" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button id="cerrar" type="button">Cerrar</button></form>
+</dialog>
+<script is:inline type="module" src="/js/main.js"></script>
+<script is:inline type="module" src="/js/consola.js"></script>
+</Base>

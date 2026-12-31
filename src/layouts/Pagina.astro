@@ -1,0 +1,12 @@
+---
+import Base from './Base.astro';
+import '../styles/articulo.css';
+const { titulo, descripcion, tipo, enLista = false } = Astro.props;
+---
+<Base titulo={titulo} descripcion={descripcion} tipo={tipo}>
+<header>
+ <a href="/" aria-label="Ismael Zaoudi, inicio">IZ</a>
+ <nav class="fija" aria-label="Principal"><a href="/research/" aria-current={enLista ? 'page' : undefined}>Research</a><a href="/">Inicio</a><a href="/rss.xml">RSS</a></nav>
+</header>
+<main><slot /></main>
+</Base>

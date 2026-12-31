@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import { publicadas, fecha } from '../../research';
+export async function getStaticPaths() {
+  return (await publicadas()).map(pieza => ({ params: { slug: pieza.id }, props: { pieza } }));
+}
+const { pieza } = Astro.props;
+const { titulo, resumen, fecha: dia, actualizado, temas, cve, codigo, borrador } = pieza.data;
+const { Content, headings } = await render(pieza);
+const minutos = Math.max(1, Math.round((pieza.body ?? '').split(/\s+/).length / 200));
+const indice = headings.filter(h => h.depth === 2);
+---
+<Pagina titulo={titulo} descripcion={resumen} tipo="article">
+ {borrador && <p class="aviso">Borrador: no se publica hasta que pongas <code>borrador: false</code>.</p>}
+ <h1>{titulo}</h1>
+ <p class="entradilla">{resumen}</p>
+ <p class="datos"><time datetime={dia.toISOString().slice(0, 10)}>{fecha(dia)}</time><span>{minutos} min de lectura</span>{actualizado && <span>Actualizado el {fecha(actualizado)}</span>}{cve && <a href={`https://nvd.nist.gov/vuln/detail/${cve}`}>{cve}</a>}{codigo && <a href={codigo}>Ver el código</a>}</p>
+ <div class="cuerpo">
+  {indice.length > 2 && <nav class="indice" aria-label="En esta página">{indice.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
+  <article><Content /></article>
+ </div>
+ <p class="temas">{temas.map(t => <span>{t}</span>)}</p>
+ <p><a class="btn alt" href="/research/">Ver todo el research</a></p>
+</Pagina>

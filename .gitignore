@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env*
+.DS_Store
+
+# Investigaciones que todavía no se pueden enseñar
+*.privado.md
+/privado/

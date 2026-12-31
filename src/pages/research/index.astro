@@ -1,0 +1,14 @@
+---
+import Pagina from '../../layouts/Pagina.astro';
+import { publicadas, fecha } from '../../research';
+const piezas = await publicadas();
+---
+<Pagina titulo="Research, Ismael Zaoudi" descripcion="Investigaciones de ciberseguridad, laboratorios y herramientas de Ismael Zaoudi." enLista>
+ <h1>Research</h1>
+ {piezas.length === 0 && <p>Todavía no hay nada publicado. La primera investigación está en camino.</p>}
+ <ul class="lista">{piezas.map(p => <li><a href={`/research/${p.id}/`}>
+  <time datetime={p.data.fecha.toISOString().slice(0, 10)}>{fecha(p.data.fecha)}</time>
+  <div><h2>{p.data.titulo}</h2><p>{p.data.resumen}</p>
+  <p class="temas">{[p.data.borrador && 'borrador', p.data.cve, ...p.data.temas].filter(Boolean).map(t => <span>{t}</span>)}</p></div>
+ </a></li>)}</ul>
+</Pagina>
